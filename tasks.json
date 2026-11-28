@@ -1,0 +1,11 @@
+{
+    "users": [
+        {
+            "id": "u_6af324bf69e75",
+            "username": "khh",
+            "email": "khaled.ii@gmail.com",
+            "password_hash": "$2y$12$X8QTTjQffN6PnWN7j2C8UOM7CdBikczz69aAReYYiDUclCqqLBKJ."
+        }
+    ],
+    "tasks": []
+}

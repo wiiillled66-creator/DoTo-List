@@ -1,0 +1,340 @@
+
+<!DOCTYPE html>
+
+
+<html lang="en">
+
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>To-Do List - Phase 2</title>
+
+    <link rel="stylesheet" href="style.css">
+
+</head>
+
+
+
+<body>
+
+
+    <main class="page">
+
+
+        <header class="topbar">
+
+
+            <div>
+
+                <p class="eyebrow">PERSONAL PRODUCTIVITY</p>
+
+                <h1>To-Do List</h1>
+
+                <p class="subtitle">Organize tasks. Track every change.</p>
+
+            </div>
+
+
+            <div id="userBar" class="user-bar hidden">
+
+                <span id="welcomeUser"></span>
+
+                <button id="logoutBtn" class="button button-light" type="button">
+
+                    Log out
+
+                </button>
+
+            </div>
+
+
+        </header>
+
+
+
+        <section id="authSection" class="auth-layout">
+
+
+            <div class="auth-card">
+
+
+                <div class="tabs">
+
+
+                    <button id="showLoginBtn" class="tab active" type="button">
+
+                        Login
+
+                    </button>
+
+
+                    <button id="showSignupBtn" class="tab" type="button">
+
+                        Sign Up
+
+                    </button>
+
+
+                </div>
+
+
+
+                <form id="loginForm" class="auth-form">
+
+
+                    <h2>Welcome back</h2>
+
+                    <p class="muted">Sign in to view and manage shared tasks.</p>
+
+
+                    <label for="loginEmail">Email</label>
+
+                    <input id="loginEmail" type="email" autocomplete="email" required>
+
+
+                    <label for="loginPassword">Password</label>
+
+                    <input id="loginPassword" type="password" autocomplete="current-password" required>
+
+
+                    <button class="button button-primary full-width" type="submit">
+
+                        Login
+
+                    </button>
+
+
+                </form>
+
+
+
+                <form id="signupForm" class="auth-form hidden">
+
+
+                    <h2>Create account</h2>
+
+                    <p class="muted">Create an account to start working with tasks.</p>
+
+
+                    <label for="signupUsername">Username</label>
+
+                    <input id="signupUsername" type="text" minlength="2" maxlength="40" required>
+
+
+                    <label for="signupEmail">Email</label>
+
+                    <input id="signupEmail" type="email" autocomplete="email" required>
+
+
+                    <label for="signupPassword">Password</label>
+
+                    <input id="signupPassword" type="password" minlength="8" required>
+
+
+                    <button class="button button-primary full-width" type="submit">
+
+                        Create account
+
+                    </button>
+
+
+                </form>
+
+
+                <p id="authMessage" class="message" role="status"></p>
+
+
+            </div>
+
+
+        </section>
+
+
+
+        <section id="appSection" class="app-layout hidden">
+
+
+            <section class="panel">
+
+
+                <div class="section-heading">
+
+
+                    <div>
+
+                        <h2>Shared tasks</h2>
+
+                        <p class="muted">Every signed-in user can view and edit tasks.</p>
+
+                    </div>
+
+
+                    <span id="taskCount" class="count-badge">
+
+                        0 tasks
+
+                    </span>
+
+
+                </div>
+
+
+
+                <form id="addTaskForm" class="add-form">
+
+
+                    <input
+
+                        id="taskInput"
+
+                        type="text"
+
+                        maxlength="200"
+
+                        placeholder="What needs to be done?"
+
+                        required
+
+                    >
+
+
+                    <button class="button button-primary" type="submit">
+
+                        Add task
+
+                    </button>
+
+
+                </form>
+
+
+
+                <p id="appMessage" class="message" role="status"></p>
+
+
+                <div id="taskList" class="task-list"></div>
+
+
+
+                <div id="emptyState" class="empty-state">
+
+
+                    <div class="empty-icon">✓</div>
+
+                    <h3>No tasks yet</h3>
+
+                    <p>Add your first task above.</p>
+
+
+                </div>
+
+
+            </section>
+
+
+
+            <aside class="panel info-panel">
+
+
+                <h2>Activity tracking</h2>
+
+
+                <p class="muted">
+
+                    Each task stores its creator, latest editor, dates,
+
+                    and a complete history of changed fields.
+
+                </p>
+
+
+                <div class="info-item">
+
+                    <strong>Created By</strong>
+
+                    <span>Original task owner</span>
+
+                </div>
+
+
+                <div class="info-item">
+
+                    <strong>Last Edited By</strong>
+
+                    <span>Most recent editor</span>
+
+                </div>
+
+
+                <div class="info-item">
+
+                    <strong>Modification History</strong>
+
+                    <span>Old and new values for each changed field</span>
+
+                </div>
+
+
+            </aside>
+
+
+        </section>
+
+
+    </main>
+
+
+
+    <div id="detailsModal" class="modal hidden" role="dialog" aria-modal="true">
+
+
+        <div class="modal-card">
+
+
+            <div class="modal-header">
+
+
+                <h2 id="detailsTitle">Task Details</h2>
+
+
+                <button
+
+                    id="closeDetailsBtn"
+
+                    class="close-button"
+
+                    type="button"
+
+                    aria-label="Close"
+
+                >
+
+                 
+
+                </button>
+
+
+            </div>
+
+
+            <div id="detailsContent"></div>
+
+
+        </div>
+
+
+    </div>
+
+
+
+    <script src="script.js"></script>
+
+
+</body>
+
+
+</html>
